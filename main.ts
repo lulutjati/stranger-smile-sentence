@@ -18,6 +18,12 @@ import { join } from 'node:path';
 const SENTENCE =
   'You look like the kind of person who finds money in an old coat pocket and immediately buys a stranger coffee, so if nobody told you today: you are doing better than you think, and the day is already rooting for you.';
 
+// The gate is the brief itself: one sentence, at most 280 characters, no
+// line breaks. Fail loudly here rather than shipping a bad entry.txt.
+if (!SENTENCE || SENTENCE.length > 280 || SENTENCE.includes('\n')) {
+  throw new Error(`entry sentence violates the brief (${SENTENCE.length} chars)`);
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'entry.txt'), SENTENCE, 'utf8');
